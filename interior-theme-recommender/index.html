@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interior Theme Recommender</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Splash / loading screen (hides itself after 1.8 seconds) -->
+<div id="splash">
+  <div class="stripes"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  <h1>Interior Theme Recommender</h1>
+</div>
+
+<!-- Navigation bar -->
+<header class="nav">
+  <div class="logo">Interior Theme Recommender</div>
+  <nav>
+    <a href="#" data-page="home" class="active">Home</a>
+    <a href="#" data-page="generate">Generate</a>
+    <a href="#" data-page="saved">Saved Designs</a>
+    <a href="#" data-page="about">About</a>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <p class="label">INTERIOR DESIGN MADE SIMPLE</p>
+      <h1>Interior Theme Recommender</h1>
+      <p class="muted">Pick a room. Pick a theme. Get a complete, curated design.</p><br>
+      <button class="btn" data-page="generate">Get Started →</button>
+    </div>
+    <div class="stripes"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <p class="label sec">KEY FEATURES</p>
+  <h2>Two choices in, a complete design out</h2>
+  <div class="grid">
+    <div class="card"><h3>Color Palette</h3><p class="muted">6 colors with HEX codes</p></div>
+    <div class="card"><h3>Furniture</h3><p class="muted">4 matching pieces</p></div>
+    <div class="card"><h3>Décor</h3><p class="muted">Wall art, rugs, plants, accessories</p></div>
+    <div class="card"><h3>Lighting</h3><p class="muted">Fixtures suited to the theme</p></div>
+    <div class="card"><h3>Room Preview</h3><p class="muted">A visual of the look</p></div>
+  </div>
+
+  <p class="label sec">HOW IT WORKS</p>
+  <div class="card"><ol>
+    <li>Select a room type</li><li>Select a theme</li>
+    <li>Click Generate</li><li>View, save or download your design</li>
+  </ol></div>
+</section>
+
+<!-- GENERATE PAGE (Step 1 room, Step 2 theme) -->
+<section id="generate" class="page">
+  <p class="label">GENERATE</p>
+  <h2>Choose your preferences</h2>
+  <h3>Step 1: Select Room Type</h3>
+  <div id="rooms" class="options"></div>
+  <h3>Step 2: Select Theme</h3>
+  <div id="themes" class="options"></div>
+  <p id="hint" class="muted"></p><br>
+  <button id="generateBtn" class="btn" disabled>Generate Design</button>
+</section>
+
+<!-- RESULTS PAGE -->
+<section id="results" class="page">
+  <!-- Only this box is downloaded as PNG / PDF -->
+  <div id="summary" class="card">
+    <p class="label">YOUR RECOMMENDED DESIGN</p>
+    <h2 id="rTitle"></h2>
+    <p id="rMood" class="muted"></p>
+    <div class="two">
+      <div id="preview" class="thumb"></div>
+      <div><h3>Color Palette</h3><div id="palette" class="palette"></div></div>
+    </div>
+    <div class="three">
+      <div><h3>Furniture Suggestions</h3><ul id="furniture"></ul></div>
+      <div><h3>Décor Ideas</h3><ul id="decor"></ul></div>
+      <div><h3>Lighting</h3><ul id="lighting"></ul></div>
+    </div>
+    <p id="tip" class="tip"></p>
+  </div>
+  <div class="actions">
+    <button id="saveBtn" class="btn">♡ Save Design</button>
+    <button class="btn outline" data-page="saved">View Saved Designs</button>
+    <button id="pngBtn" class="btn outline">Download PNG</button>
+    <button id="pdfBtn" class="btn outline">Download PDF</button>
+    <button class="btn outline" data-page="generate">Start New Design</button>
+  </div>
+</section>
+
+<!-- SAVED DESIGNS PAGE -->
+<section id="saved" class="page">
+  <p class="label">FAVORITES</p>
+  <h2>Saved Designs</h2>
+  <div id="savedList"></div>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+  <p class="label">ABOUT</p>
+  <h2>About the project</h2>
+  <div class="card">
+    <p>Interior Theme Recommender helps you explore interior design ideas quickly. Choose a room type and a theme, and the app gives you a color palette, furniture, décor ideas, lighting and a room preview. It uses a rule-based approach on a curated dataset (no AI).</p>
+    <h3>How to use</h3>
+    <ol><li>Go to Generate and pick a room and a theme.</li><li>Click Generate Design.</li><li>Save it, download it as PNG/PDF, or start a new design.</li></ol>
+    <h3>Built with</h3>
+    <p>HTML5, CSS3, JavaScript, LocalStorage, html2canvas and jsPDF.</p>
+    <h3>Developed by</h3>
+    <p>Nandini Sharma · B.Tech (CSE) · Section NB · Roll No. 22515000084 · GLA University</p>
+  </div>
+</section>
+
+<footer>Interior Theme Recommender | Nandini Sharma · B.Tech CSE · GLA University</footer>
+
+<!-- Loading indicator and notification box -->
+<div id="loader"><div class="spinner"></div><p>Generating your design...</p></div>
+<div id="toast"></div>
+
+<!-- Libraries for PNG / PDF download -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- Our own files (order matters: data first, UI last) -->
+<script src="data.js"></script>
+<script src="room.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

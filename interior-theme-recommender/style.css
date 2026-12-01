@@ -1,0 +1,103 @@
+/* ---------- Colors taken from the project PPT ---------- */
+:root{
+  --dark:#2E2622; --brown:#4A3F37; --terra:#B5562F; --peach:#D9A688;
+  --beige:#E6D9C8; --sage:#8A9A7B; --cream:#F6F1EA; --muted:#6B5D52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--dark);line-height:1.5}
+h1,h2,h3,.logo{font-family:Georgia,serif;font-weight:normal}
+h2{font-size:2rem;margin-bottom:18px}
+h2::after{content:"";display:block;width:50px;height:3px;background:var(--terra);margin-top:8px}
+h3{font-size:1.15rem;margin:10px 0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+
+/* Navigation bar */
+.nav{background:var(--dark);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 6%;position:sticky;top:0;z-index:5}
+.logo{color:var(--cream);font-size:1.25rem}
+nav a{color:var(--beige);text-decoration:none;margin-left:22px;padding-bottom:3px}
+nav a:hover,nav a.active{color:var(--peach);border-bottom:2px solid var(--peach)}
+
+/* Pages: only the one with class "active" is visible */
+.page{display:none;padding:40px 6%;max-width:1100px;margin:auto}
+.page.active{display:block}
+.label{color:var(--terra);font-size:.8rem;letter-spacing:3px;font-weight:bold;margin-bottom:6px}
+.sec{margin-top:48px}
+.muted{color:var(--muted)}
+
+/* Home: hero + color stripes */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:3rem;line-height:1.1;margin:8px 0 14px}
+.stripes{display:flex;height:320px}
+.stripes div{flex:1}
+.stripes div:nth-child(1){background:var(--dark)}
+.stripes div:nth-child(2){background:var(--brown)}
+.stripes div:nth-child(3){background:var(--terra)}
+.stripes div:nth-child(4){background:var(--peach)}
+.stripes div:nth-child(5){background:var(--beige)}
+.stripes div:nth-child(6){background:var(--sage)}
+
+/* Buttons */
+.btn{background:var(--terra);color:#fff;border:2px solid var(--terra);padding:11px 22px;border-radius:6px;font-size:1rem;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--dark);border-color:var(--dark)}
+.btn.outline{background:transparent;color:var(--brown);border-color:var(--brown)}
+.btn.outline:hover{background:var(--brown);color:#fff}
+.btn:disabled{background:var(--beige);border-color:var(--beige);color:var(--muted);cursor:not-allowed}
+.btn.small{padding:6px 14px;font-size:.9rem}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--beige);border-radius:6px;padding:20px;box-shadow:0 2px 6px rgba(46,38,34,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:10px 0}
+.grid .card{border-top:6px solid var(--terra)}
+.grid .card:nth-child(2){border-top-color:var(--brown)}
+.grid .card:nth-child(3){border-top-color:var(--sage)}
+.grid .card:nth-child(4){border-top-color:var(--peach)}
+.grid .card:nth-child(5){border-top-color:var(--dark)}
+ol,ul{padding-left:20px}
+li{margin:4px 0}
+li::marker{color:var(--terra)}
+
+/* Generate page: selectable option boxes */
+.options{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 28px}
+.option{background:#fff;border:2px solid var(--beige);border-radius:8px;padding:14px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--dark);display:flex;flex-direction:column;align-items:center;gap:8px}
+.option:hover{border-color:var(--peach)}
+.option.selected{border-color:var(--terra);background:#F8EBE3}
+.ico{font-size:1.8rem}
+.dots{display:flex}
+.dots i{width:16px;height:16px;display:block}
+
+/* Results page */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin:18px 0}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.thumb svg{width:100%;height:auto;display:block;border-radius:6px}
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swatch{font-size:.9rem;color:var(--muted)}
+.swatch span{display:block;height:46px;border-radius:4px;border:1px solid var(--beige);margin-bottom:3px}
+.tip{background:var(--cream);border-left:4px solid var(--terra);padding:10px 14px;margin-top:18px;color:var(--brown)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+/* Saved designs page */
+#savedList{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.saved-card h3{margin:10px 0 2px}
+.row{display:flex;gap:8px;margin-top:10px}
+.empty{grid-column:1/-1;color:var(--muted)}
+
+/* Splash, loader, toast, footer */
+#splash{position:fixed;inset:0;background:var(--dark);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream);transition:opacity .6s,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash .stripes{height:70px;width:240px}
+#splash h1{font-size:2.2rem;margin-top:22px;text-align:center;padding:0 10px}
+#loader{position:fixed;inset:0;background:rgba(46,38,34,.85);color:var(--cream);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:15}
+#loader.show{display:flex}
+.spinner{width:46px;height:46px;border:5px solid var(--brown);border-top-color:var(--peach);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--dark);color:var(--peach);padding:10px 20px;border-radius:6px;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none}
+#toast.show{opacity:1}
+footer{background:var(--dark);color:var(--beige);text-align:center;padding:16px;font-size:.9rem}
+
+/* Mobile (down to 360px) */
+@media(max-width:700px){
+  .hero,.two{grid-template-columns:1fr}
+  .stripes{height:80px}
+  .hero h1{font-size:2.2rem}
+  nav a{margin:0 14px 0 0}
+}
